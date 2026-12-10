@@ -638,6 +638,30 @@ export default function EnquiriesPage() {
       ) : (
         /* Enquiries Responsive Card Feed */
         <div className="space-y-3">
+          {statusFilter === 'CONSULTATION' && enquiries.length > 0 && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200/80">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                  <CalendarClock className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-purple-950">
+                    {enquiries.length} {enquiries.length === 1 ? 'lead is' : 'leads are'} in Consultation
+                  </p>
+                  <p className="text-[11px] text-purple-700">
+                    Manage scheduled slots, outcomes, and follow-ups in the Consultations section.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href={currentBusiness?.slug ? `/${currentBusiness.slug}/admin/consultations` : '/consultations'}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs transition-colors shrink-0"
+              >
+                <span>Open Consultations</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          )}
           {enquiries.map((enq) => {
             const isConverted = enq.status === 'CONVERTED';
             const isLost = enq.status === 'LOST';

@@ -389,7 +389,7 @@ export default function ReportsPage() {
       ) : (
         <>
           {/* 2. Modern Financial Summary Cards (7 Cards) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7 gap-3.5 sm:gap-4">
             {/* Card 1: Booking Value */}
             <Card className="p-4 sm:p-5 border border-stone-200/80 shadow-sm bg-white hover:border-orange-300 transition-all flex flex-col justify-between group">
               <div>

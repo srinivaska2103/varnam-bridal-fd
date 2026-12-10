@@ -28,6 +28,7 @@ import {
   Phone,
   Mail,
   User,
+  UserPlus,
   ArrowRight,
   ExternalLink,
   Ban,
