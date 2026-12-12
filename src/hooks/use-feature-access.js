@@ -48,9 +48,10 @@ export function useFeatureAccess() {
 
     const status = featureData.status || featureData.subscriptionStatus || 'NO_SUBSCRIPTION';
     const now = new Date();
-    const hasTimeRemaining = featureData.endsAt ? new Date(featureData.endsAt) > now : false;
+    const hasTimeRemaining = featureData.endsAt ? new Date(featureData.endsAt) > now : true;
+    const isExpired = Boolean(featureData.endsAt && new Date(featureData.endsAt) <= now);
     const isCancelledGracePeriod = (status === 'CANCELLED' && hasTimeRemaining) || Boolean(featureData.isCancelledGracePeriod);
-    const isActive = ['ACTIVE', 'TRIAL'].includes(status) || isCancelledGracePeriod;
+    const isActive = (['ACTIVE', 'TRIAL'].includes(status) && hasTimeRemaining) || isCancelledGracePeriod;
 
     // Tier calculation from backend planCode or planTier
     let planTier = PLAN_TIERS.NONE;
@@ -68,6 +69,7 @@ export function useFeatureAccess() {
 
     return {
       hasActiveSubscription: isActive,
+      isExpired,
       isCancelledGracePeriod,
       isLifetime,
       planTier,

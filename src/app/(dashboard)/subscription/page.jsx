@@ -477,6 +477,8 @@ export default function SubscriptionPage() {
   const autoRenew = Boolean(subscriptionData?.autoRenew);
   const startsAt = subscriptionData?.startsAt ? new Date(subscriptionData.startsAt) : null;
   const endsAt = subscriptionData?.endsAt ? new Date(subscriptionData.endsAt) : null;
+  const isExpired = status === 'EXPIRED' || Boolean(endsAt && endsAt <= new Date());
+  const effectiveStatus = isExpired ? 'EXPIRED' : status;
   const purchaseReference = subscriptionData?.purchaseReference;
 
   // Status Badge Component
@@ -512,9 +514,9 @@ export default function SubscriptionPage() {
         );
       case 'EXPIRED':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-stone-100 text-stone-600 border border-stone-200">
-            <AlertCircle className="w-3 h-3 text-stone-500" />
-            Expired
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+            <AlertCircle className="w-3 h-3 text-rose-600" />
+            Plan Expired
           </span>
         );
       case 'PAST_DUE':
@@ -728,7 +730,12 @@ export default function SubscriptionPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold tracking-wider uppercase text-stone-500">Current Plan</span>
-                {renderStatusBadge(status)}
+                {renderStatusBadge(effectiveStatus)}
+                {effectiveStatus === 'EXPIRED' && (
+                  <p className="text-xs font-semibold text-rose-600 mt-1.5">
+                    Your plan has expired. Please subscribe to reactivate your studio features.
+                  </p>
+                )}
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight flex items-center gap-3">
                 {planName}
@@ -979,7 +986,7 @@ export default function SubscriptionPage() {
 
                   {/* Action CTA */}
                   <div className="pt-4 border-t border-stone-100">
-                    {isCurrent ? (
+                    {isCurrent && effectiveStatus === 'ACTIVE' ? (
                       <Button
                         disabled
                         variant="secondary"
@@ -987,6 +994,30 @@ export default function SubscriptionPage() {
                       >
                         Active Plan
                       </Button>
+                    ) : isCurrent ? (
+                      <div className="space-y-1.5">
+                        <Button
+                          size="md"
+                          disabled={checkoutMutation.isPending || !isOwnerOrManager}
+                          isLoading={checkoutMutation.isPending && selectedPlanForCheckout === plan.code}
+                          onClick={() => {
+                            setSelectedPlanForCheckout(plan.code);
+                            checkoutMutation.mutate(plan.code);
+                          }}
+                          className="w-full text-xs font-bold py-2.5 rounded-xl shadow-xs bg-[#EA580C] hover:bg-[#C2410C] active:bg-[#9A3412] text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          {effectiveStatus === 'PENDING'
+                            ? 'Complete Payment'
+                            : effectiveStatus === 'CANCELLED'
+                            ? 'Subscribe Again'
+                            : 'Subscribe to Reactivate'}
+                        </Button>
+                        {effectiveStatus === 'EXPIRED' && (
+                          <p className="text-[11px] text-center text-rose-600 font-medium">
+                            Complete your payment to restore access to your plan.
+                          </p>
+                        )}
+                      </div>
                     ) : isExclusivePlan ? (
                       <Button
                         size="md"
@@ -1017,7 +1048,7 @@ export default function SubscriptionPage() {
                               })}
                             </p>
                           </div>
-                        ) : status === 'ACTIVE' && ['BASIC_MONTHLY', 'GROWTH_MONTHLY'].includes(planCode) ? (
+                        ) : effectiveStatus === 'ACTIVE' && ['BASIC_MONTHLY', 'GROWTH_MONTHLY'].includes(planCode) ? (
                           <div className="flex flex-col gap-1.5">
                             <Button
                               size="md"
