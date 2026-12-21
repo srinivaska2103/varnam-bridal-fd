@@ -60,7 +60,7 @@ export function useFeatureAccess() {
         planTier = PLAN_TIERS.PREMIUM;
       } else if (featureData.planTier === 'GROWTH' || featureData.planCode === 'GROWTH_MONTHLY') {
         planTier = PLAN_TIERS.GROWTH;
-      } else if (featureData.planTier === 'STARTER' || featureData.planCode === 'BASIC_MONTHLY') {
+      } else if (featureData.planTier === 'STARTER' || featureData.planCode === 'BASIC_MONTHLY' || featureData.planCode === 'STARTER_MONTHLY') {
         planTier = PLAN_TIERS.STARTER;
       }
     }

@@ -34,6 +34,7 @@ import {
 import { useAuthStore } from '@/store/authStore';
 import { websiteService } from '@/services/website';
 import { useToast } from '@/components/ui/Toast';
+import { useModalAlert } from '@/components/ui/ModalAlert';
 import { Button, Card, Badge, LoadingSpinner, EmptyState, PageHeader } from '@/components/ui';
 import { ContactSalesModal } from '@/components/subscription/ContactSalesModal';
 
@@ -54,6 +55,28 @@ const loadRazorpayScript = () => {
 
 // Feature matrix mapping based on specification
 const PLAN_SPECS = {
+  STARTER_MONTHLY: {
+    tier: 'STARTER',
+    badge: 'Starter',
+    tagline: 'Essential tools to organise your bridal studio.',
+    popular: false,
+    color: 'stone',
+    featuresList: [
+      'Customer Management',
+      'Enquiry Management',
+      'Customer Details Tracking',
+      'Bridal Services & Packages Management',
+      'Consultation Management',
+      'Booking Management',
+      'Multi-Event Calendar',
+      'Quotation Management',
+      'Payment & Advance Tracking',
+      'Pending Balance Tracking',
+      'Expense Management',
+      'Basic Business Reports',
+      'Shareable Enquiry Form',
+    ],
+  },
   BASIC_MONTHLY: {
     tier: 'STARTER',
     badge: 'Starter',
@@ -110,6 +133,7 @@ export default function SubscriptionPage() {
   const { user, currentBusiness, memberships } = useAuthStore();
   const businessId = currentBusiness?.id || currentBusiness?.business_id;
   const { addToast } = useToast();
+  const { showAlert } = useModalAlert();
   const queryClient = useQueryClient();
 
   // Search parameters for Razorpay return callbacks
@@ -949,7 +973,7 @@ export default function SubscriptionPage() {
                         </span>
                         {!isExclusivePlan && (
                           <span className="text-base font-bold text-orange-600 bg-orange-50 border border-orange-200/60 px-1.5 py-0.5 rounded-md">
-                            + 2%
+                            + 2.15% + GST
                           </span>
                         )}
                         <span className="text-xs font-semibold text-stone-500">
@@ -1035,6 +1059,15 @@ export default function SubscriptionPage() {
                               type="button"
                               disabled={checkoutMutation.isPending || !isOwnerOrManager}
                               onClick={() => {
+                                if (effectiveStatus === 'ACTIVE') {
+                                  showAlert({
+                                    title: 'Active Subscription',
+                                    message:
+                                      'Your current subscription is still active. You can upgrade to another plan after your current subscription expires.',
+                                    confirmText: 'OK',
+                                  });
+                                  return;
+                                }
                                 setSelectedPlanForCheckout(plan.code);
                                 checkoutMutation.mutate(plan.code);
                               }}

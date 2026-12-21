@@ -113,6 +113,7 @@ export function Sidebar({ className, onClose }) {
   const {
     hasActiveSubscription,
     planTier,
+    planCode,
     planName,
     getRouteLockInfo,
   } = useFeatureAccess();
@@ -297,7 +298,11 @@ export function Sidebar({ className, onClose }) {
                       key={item.href}
                       href={targetHref}
                       onClick={(e) => handleItemClick(e, item, lockInfo)}
-                      title={lockInfo.isLocked ? `Requires ${lockInfo.requiredPlanName}` : item.label}
+                      title={
+                        lockInfo.isLocked
+                          ? `Requires ${planCode === 'STARTER_MONTHLY' && lockInfo.requiresGrowth ? 'Basic (₹599/mo)' : lockInfo.requiredPlanName}`
+                          : item.label
+                      }
                       className={cn(
                         'group flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 select-none',
                         lockInfo.isLocked
@@ -327,7 +332,7 @@ export function Sidebar({ className, onClose }) {
                           {lockInfo.requiresPremium
                             ? 'Premium'
                             : lockInfo.requiresGrowth
-                            ? 'Growth'
+                            ? (planCode === 'STARTER_MONTHLY' ? 'Basic' : 'Growth')
                             : 'Starter'}
                         </span>
                       ) : isActive ? (

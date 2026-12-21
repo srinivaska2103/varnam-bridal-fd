@@ -133,6 +133,17 @@ export const ROUTE_FEATURE_MAP = {
     title: 'Custom Enquiry Form',
     description: 'Shareable branded enquiry links and custom lead intake form builder.',
   },
+  '/campaigns': {
+    featureKey: FEATURES.WHATSAPP_AUTOMATION,
+    requiredTier: PLAN_TIERS.GROWTH,
+    title: 'WhatsApp Campaigns',
+    description: 'This feature is not available in your current Starter plan. Upgrade your subscription to unlock this feature.',
+  },
+  '/settings/users': {
+    requiredTier: PLAN_TIERS.GROWTH,
+    title: 'User & Staff Management',
+    description: 'This feature is not available in your current Starter plan. Upgrade your subscription to unlock this feature.',
+  },
   '/website': {
     featureKey: FEATURES.WEBSITE,
     requiredTier: PLAN_TIERS.GROWTH,

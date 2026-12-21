@@ -501,9 +501,14 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Quick Plan Comparison Pill */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
             <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
               <div className="text-xs font-bold text-stone-900">Starter</div>
+              <div className="text-lg font-extrabold text-[#EA580C] mt-0.5">₹299<span className="text-[10px] text-stone-400 font-normal">/mo</span></div>
+              <p className="text-[11px] text-stone-500 mt-1">Entry-level studio tools, CRM, calendar, quotations & payments.</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
+              <div className="text-xs font-bold text-stone-900">Basic</div>
               <div className="text-lg font-extrabold text-[#EA580C] mt-0.5">₹599<span className="text-[10px] text-stone-400 font-normal">/mo</span></div>
               <p className="text-[11px] text-stone-500 mt-1">Core CRM, bookings, calendar, quotations & payments.</p>
             </div>
@@ -511,7 +516,7 @@ export default function DashboardOverviewPage() {
               <span className="absolute -top-2 right-3 text-[9px] font-bold bg-orange-600 text-white px-2 py-0.2 rounded-full uppercase">Popular</span>
               <div className="text-xs font-bold text-stone-900">Growth</div>
               <div className="text-lg font-extrabold text-[#EA580C] mt-0.5">₹999<span className="text-[10px] text-stone-400 font-normal">/mo</span></div>
-              <p className="text-[11px] text-stone-500 mt-1">All Starter + Public branded website & enquiry capture.</p>
+              <p className="text-[11px] text-stone-500 mt-1">All Basic + Public branded website & enquiry capture.</p>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
               <div className="text-xs font-bold text-stone-900">Premium</div>
